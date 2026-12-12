@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://spirostudio.com.tr/sitemap.xml
