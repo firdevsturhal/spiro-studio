@@ -1,0 +1,32 @@
+/* SPIRO 3.4 — restore original project grid, add lightweight sparkle and flip cards */
+/* Original project layout: four stable cards, no stack or scatter */
+.projects{overflow:visible!important;display:block!important}
+.project-deck{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important;min-height:0!important;perspective:none!important}
+.project-deck .project-card{position:relative!important;left:auto!important;top:auto!important;width:auto!important;height:270px!important;min-height:0!important;max-width:none!important;margin:0!important;opacity:1!important;filter:none!important;transform:none!important;transition:transform .28s ease,box-shadow .28s ease!important;will-change:auto!important;pointer-events:auto!important}
+.project-deck .project-card:hover{transform:translateY(-7px)!important;box-shadow:0 20px 45px #08040c75!important}
+.project-deck .project-card img{width:100%;height:100%;object-fit:cover}
+.project-scroll-label{font-size:12px;color:#e8c783;font-weight:700;text-decoration:none}
+/* Keep system arrow, add tiny gold sparkle particles on pointer movement */
+body,button,a,.interactive-card{cursor:auto!important}a,button,.interactive-card{cursor:pointer!important}
+.spiro-cursor,.cursor-glow{display:none!important}
+.cursor-spark{position:fixed;left:0;top:0;width:5px;height:5px;z-index:9999;pointer-events:none;border-radius:50%;background:#ffe7a3;box-shadow:0 0 6px #ffd066;animation:spark-out .55s ease-out forwards;transform:translate3d(var(--sx),var(--sy),0)}
+@keyframes spark-out{to{opacity:0;transform:translate3d(calc(var(--sx) + var(--dx)),calc(var(--sy) + var(--dy)),0) scale(.15)}}
+/* Flip effect on services: hover/focus rotate, text stays legible */
+.services .service-box.interactive-card{transform:none!important;translate:none!important;transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease,border-color .35s ease!important;transform-style:preserve-3d;backface-visibility:hidden;min-height:230px}
+.services .service-box.interactive-card:hover,.services .service-box.interactive-card:focus-visible{transform:perspective(950px) rotateY(12deg) rotateX(-4deg) translateY(-8px)!important;box-shadow:15px 22px 40px #09030d70,0 0 0 1px #e8c783a0!important}
+.services .service-box.interactive-card:nth-child(even):hover,.services .service-box.interactive-card:nth-child(even):focus-visible{transform:perspective(950px) rotateY(-12deg) rotateX(-4deg) translateY(-8px)!important}
+.services .service-icon{transition:transform .55s ease!important}
+.services .service-box:hover .service-icon{transform:rotateY(25deg) rotate(-8deg) scale(1.13);filter:drop-shadow(0 0 7px #e8c78377)}
+/* Preserve sequential process animation without stacking CSS versions */
+.process{overflow:hidden;position:relative}.process .process-steps{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px!important;position:relative;z-index:1}
+.process .process-step{opacity:1!important;transform:none!important;position:relative;z-index:2}
+.process.process-awake .process-step{animation:step-bounce .72s cubic-bezier(.2,.8,.2,1) both}
+.process.process-awake .process-step:nth-child(1){animation-delay:.12s}.process.process-awake .process-step:nth-child(2){animation-delay:.75s}.process.process-awake .process-step:nth-child(3){animation-delay:1.38s}
+@keyframes step-bounce{0%{opacity:.4;transform:translateY(36px) scale(.93)}55%{opacity:1;transform:translateY(-16px) scale(1.025)}75%{transform:translateY(5px)}100%{opacity:1;transform:none}}
+/* Reduce expensive full-screen paint work */
+.cursor-glow{display:none!important}.ambient-spiral{filter:none!important}.ambient-spiral:before{filter:none!important;animation:none!important}.ambient-spiral #spiral{filter:none!important;animation:none!important}.ambient-spiral #arms,.ambient-spiral #blueFront{filter:none!important}
+.navbar{backdrop-filter:none!important}
+@media(max-width:1050px){.project-deck{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:680px){.project-deck{grid-template-columns:1fr!important}.project-deck .project-card{height:310px!important}.process .process-steps{grid-template-columns:1fr!important}}
+@media(pointer:coarse),(prefers-reduced-motion:reduce){.cursor-spark{display:none!important}}
+@media(prefers-reduced-motion:reduce){.services .service-box.interactive-card,.services .service-box.interactive-card:hover,.process .process-step{transform:none!important;animation:none!important;transition:none!important}}

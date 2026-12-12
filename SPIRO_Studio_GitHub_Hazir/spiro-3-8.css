@@ -1,0 +1,14 @@
+
+/* SPIRO 3.8 — unified purple hover language */
+:root{--spiro-purple:#673477;--spiro-purple-deep:#51263f;--spiro-purple-bright:#8a4b9b}
+.services .service-box.interactive-card:before{background:linear-gradient(110deg,#51263f,#673477 65%,#7e468e)!important}
+.services .service-box.interactive-card:hover,.services .service-box.interactive-card:focus-visible{background:#673477!important;color:#fff5ee!important}
+.services .service-box:hover .service-icon,.services .service-box:focus-visible .service-icon{color:#f3d7ff!important}
+.services .service-box.interactive-card:hover:after,.services .service-box.interactive-card:focus-visible:after{color:#f3d7ff!important}
+.process .process-step:hover span,.process .process-step:focus-within span{background:#673477!important;color:#fff5ee!important;border-color:#8a4b9b!important;box-shadow:0 0 0 9px #ead9c8,0 12px 25px #67347744!important}
+.button:hover,.button:focus-visible,.button-outline:hover,.button-outline:focus-visible,.contact-button:hover,.contact-button:focus-visible,.slide-prev:hover,.slide-next:hover,.video-upload-label:hover,.video-clear:hover{background:#673477!important;color:#fff5ee!important;border-color:#673477!important;box-shadow:0 8px 22px #67347733!important}
+.footer .spiro-socials{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.footer .spiro-socials a{display:inline-flex;align-items:center;justify-content:center;width:43px;height:43px;border:1px solid #67347777;border-radius:50%;color:#51263f;background:#ead9c8;transition:transform .25s ease,background .25s ease,color .25s ease,border-color .25s ease}
+.footer .spiro-socials a:hover,.footer .spiro-socials a:focus-visible{background:#673477;color:#fff5ee;border-color:#673477;transform:translateY(-4px)}
+.footer .spiro-socials svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@media(prefers-reduced-motion:reduce){.footer .spiro-socials a{transition:none}}

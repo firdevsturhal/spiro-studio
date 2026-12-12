@@ -1,0 +1,50 @@
+/* SPIRO 3.9 — Typography-only service hover, readable hero CTA */
+/* Keep each service row peach/transparent, no full-width fill. */
+.services .service-box.interactive-card,
+.services .service-box.interactive-card:hover,
+.services .service-box.interactive-card:focus-visible {
+  background: transparent !important;
+  color: #51263f !important;
+  box-shadow: none !important;
+}
+.services .service-box.interactive-card::before,
+.services .service-box.interactive-card:hover::before,
+.services .service-box.interactive-card:focus-visible::before {
+  content: none !important;
+  display: none !important;
+}
+.services .service-box h3,
+.services .service-box p,
+.services .service-box .service-icon {
+  transition: color .3s ease, transform .3s ease !important;
+}
+.services .service-box:hover h3,
+.services .service-box:focus-visible h3 {color: #8c3da8 !important;}
+.services .service-box:hover p,
+.services .service-box:focus-visible p {color: #673477 !important;}
+.services .service-box:hover .service-icon,
+.services .service-box:focus-visible .service-icon,
+.services .service-box:hover::after,
+.services .service-box:focus-visible::after {color: #8c3da8 !important;}
+/* High contrast on peach hero; outlined CTA visible before hover. */
+.hero .hero-actions .button-outline,
+.hero-v2 .hero-actions .button-outline {
+  background: #51263f !important;
+  color: #fff8f1 !important;
+  border: 2px solid #51263f !important;
+  box-shadow: 0 7px 20px rgba(81,38,63,.20) !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: #fff8f1 !important;
+}
+.hero .hero-actions .button-outline:hover,
+.hero .hero-actions .button-outline:focus-visible,
+.hero-v2 .hero-actions .button-outline:hover,
+.hero-v2 .hero-actions .button-outline:focus-visible {
+  background: #8540a0 !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  border-color: #8540a0 !important;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(103,52,119,.30) !important;
+}
+@media(prefers-reduced-motion:reduce){.services .service-box h3,.services .service-box p,.services .service-box .service-icon{transition:none!important}}

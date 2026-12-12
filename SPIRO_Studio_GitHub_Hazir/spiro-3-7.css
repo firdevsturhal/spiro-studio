@@ -1,0 +1,37 @@
+/* SPIRO 3.7 — Peach / Plum: editorial service rows + stepping timeline */
+/* Services: clean typographic rows rather than repeated cards */
+.services .service-grid{display:flex!important;flex-direction:column!important;gap:0!important;border-top:1px solid #78465a55;position:relative}
+.services .service-box.interactive-card{display:grid!important;grid-template-columns:72px minmax(0,1fr) minmax(190px, .8fr) 34px;align-items:center;column-gap:20px;min-height:116px!important;padding:20px 24px!important;margin:0!important;border:0!important;border-bottom:1px solid #78465a55!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#51263f!important;transform:none!important;translate:none!important;transition:background .28s ease,color .28s ease,padding .28s ease!important;overflow:hidden;isolation:isolate}
+.services .service-box.interactive-card:before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,#51263f,#7b3e60);transform:scaleY(0);transform-origin:bottom;transition:transform .32s cubic-bezier(.2,.8,.2,1);z-index:-1}
+.services .service-box.interactive-card:after{content:"↗";position:static;display:block!important;font-size:29px;color:#8b5870;justify-self:end;transition:transform .3s,color .3s}
+.services .service-box.interactive-card:hover:before,.services .service-box.interactive-card:focus-visible:before{transform:scaleY(1)}
+.services .service-box.interactive-card:hover,.services .service-box.interactive-card:focus-visible{transform:none!important;box-shadow:none!important;color:#fff1e6!important;outline-offset:-3px}
+.services .service-box.interactive-card:hover:after,.services .service-box.interactive-card:focus-visible:after{transform:translate(5px,-5px);color:#f2c77d}
+.services .service-box .service-icon{grid-column:1;grid-row:1;width:42px;height:42px;margin:0!important;color:#9c734d!important;transition:transform .3s,color .3s,filter .3s}
+.services .service-box h3{grid-column:2;grid-row:1;margin:0!important;font-family:'Playfair Display',Georgia,serif;font-size:clamp(23px,2.8vw,36px)!important;font-weight:400;color:#51263f!important;transition:color .28s}
+.services .service-box p{grid-column:3;grid-row:1;max-width:none!important;margin:0!important;font-size:14px!important;color:#6a4b5d!important;transition:color .28s}
+.services .service-box:hover h3,.services .service-box:focus-visible h3,.services .service-box:hover p,.services .service-box:focus-visible p{color:#fff1e6!important}
+.services .service-box:hover .service-icon,.services .service-box:focus-visible .service-icon{transform:rotate(-9deg) scale(1.08)!important;color:#f2c77d!important;filter:none!important}
+/* Steps: a clear editorial timeline; successive numbered nodes jump on entry */
+.process{overflow:visible!important}
+.process .process-steps{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0!important;margin:45px 0 0!important;position:relative;isolation:isolate}
+.process .process-steps:before{content:""!important;position:absolute!important;left:16.66%!important;right:16.66%!important;top:36px!important;height:2px!important;background:linear-gradient(90deg,#a87b59,#c9a66b,#a87b59)!important;opacity:1!important;z-index:0}
+.process .process-steps:after{display:none!important}
+.process .process-step{display:flex!important;flex-direction:column!important;align-items:center!important;min-height:0!important;padding:0 22px 20px!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;text-align:center!important;translate:none!important;transform:none!important;animation:none!important;overflow:visible!important}
+.process .process-step:after{display:none!important}
+.process .process-step span{position:relative;z-index:2;display:grid!important;place-items:center;width:74px!important;height:74px!important;border-radius:50%!important;border:2px solid #c9a66b!important;background:#51263f!important;color:#f7d7a1!important;box-shadow:0 0 0 9px #ead9c8!important;font-size:22px!important;transition:background .3s,box-shadow .3s,transform .3s}
+.process .process-step h3{color:#51263f!important;font-family:'Playfair Display',Georgia,serif;font-size:clamp(23px,2.5vw,33px)!important;font-weight:400;margin:28px 0 10px!important}
+.process .process-step p{color:#684b5e!important;font-size:14px!important;line-height:1.65!important;max-width:270px!important;margin:0!important}
+.process .process-step:hover span{background:#7b3e60!important;transform:translateY(-6px);box-shadow:0 0 0 9px #ead9c8,0 12px 25px #51263f55!important}
+@keyframes spiro-node-hop{0%{transform:translateY(0) scale(1)}32%{transform:translateY(-23px) scale(1.08)}55%{transform:translateY(3px) scale(.96)}76%{transform:translateY(-7px)}100%{transform:translateY(0) scale(1)}}
+.process.process-awake .process-step{animation:none!important}
+.process.process-awake .process-step:nth-child(1) span{animation:spiro-node-hop .72s ease-out .15s both}
+.process.process-awake .process-step:nth-child(2) span{animation:spiro-node-hop .72s ease-out .9s both}
+.process.process-awake .process-step:nth-child(3) span{animation:spiro-node-hop .72s ease-out 1.65s both}
+/* Consistent button color transitions, including carousel arrows */
+.button,.contact-button,.slide-prev,.slide-next,.video-upload-label,.video-clear{transition:background-color .25s ease,color .25s ease,border-color .25s ease,transform .25s ease,box-shadow .25s ease!important}
+.button:hover,.button:focus-visible{background:#c9a66b!important;color:#211426!important;border-color:#c9a66b!important;box-shadow:0 8px 22px #51263f35}
+.button-outline:hover,.button-outline:focus-visible{background:#51263f!important;color:#fff1e6!important;border-color:#51263f!important}
+.contact-button:hover,.contact-button:focus-visible,.slide-prev:hover,.slide-next:hover,.video-upload-label:hover,.video-clear:hover{background:#c9a66b!important;color:#211426!important;border-color:#c9a66b!important;transform:translateY(-3px)}
+@media(max-width:720px){.services .service-box.interactive-card{grid-template-columns:44px minmax(0,1fr) 26px;gap:12px;min-height:100px!important;padding:18px 10px!important}.services .service-box h3{font-size:25px!important}.services .service-box p{grid-column:2;grid-row:2;font-size:12px!important}.services .service-box .service-icon{grid-row:1/3;width:34px}.services .service-box.interactive-card:after{grid-column:3;grid-row:1/3;font-size:22px}.process .process-steps{grid-template-columns:1fr!important;margin:30px 0 0!important;gap:25px!important}.process .process-steps:before{left:36px!important;right:auto!important;top:38px!important;bottom:38px!important;width:2px!important;height:auto!important}.process .process-step{display:grid!important;grid-template-columns:74px 1fr;column-gap:18px;align-items:start!important;text-align:left!important;padding:0!important}.process .process-step span{grid-column:1;grid-row:1/3}.process .process-step h3{grid-column:2;grid-row:1;margin:6px 0!important}.process .process-step p{grid-column:2;grid-row:2;max-width:none!important}}
+@media(prefers-reduced-motion:reduce){.process.process-awake .process-step span{animation:none!important}.services .service-box.interactive-card:before{transition:none}}
