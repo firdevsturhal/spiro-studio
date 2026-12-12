@@ -1,0 +1,30 @@
+/* SPIRO 3.5 — preserve 3.4 layout, upgrade project hover and process cards */
+/* Project grid stays exactly as in 3.4. No scatter, no extra button. */
+.project-deck .project-card{isolation:isolate;border:1px solid rgba(226,192,129,.35);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease,border-color .35s ease!important}
+.project-deck .project-card::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(260px circle at var(--px,50%) var(--py,50%),rgba(255,226,160,.24),transparent 65%);opacity:0;transition:opacity .3s ease}
+.project-deck .project-card:is(:hover,:focus-visible)::before{opacity:1}
+.project-deck .project-card:is(:hover,:focus-visible){transform:translateY(-9px) scale(1.018)!important;border-color:#e5bc72;box-shadow:0 20px 50px #09020f99,0 0 0 1px #d6aa6690!important}
+.project-deck .project-card img{transition:transform .65s cubic-bezier(.2,.8,.2,1),filter .45s ease!important}
+.project-deck .project-card:hover img{transform:scale(1.095);filter:saturate(1.12)}
+.project-deck .project-card .project-arrow{transition:transform .35s ease,background .35s ease,color .35s ease}
+.project-deck .project-card:is(:hover,:focus-visible) .project-arrow{transform:rotate(45deg) scale(1.1);background:#e5bc72;color:#211426;border-color:#e5bc72}
+/* Process has its own distinctive timeline, visually separate from service cards */
+.process{isolation:isolate}
+.process .process-line{display:none!important}
+.process .process-steps{margin:32px 0 0!important;gap:20px!important;position:relative;align-items:stretch}
+.process .process-step{opacity:1!important;transform:none!important;animation:none!important;overflow:visible;min-height:220px;padding:30px 24px 26px;text-align:left!important;background:linear-gradient(150deg,rgba(83,40,67,.95),rgba(31,18,40,.97));border:1px solid rgba(217,177,112,.43);border-radius:20px;box-shadow:0 12px 32px rgba(10,5,18,.24);transition:border-color .3s ease,box-shadow .3s ease,translate .3s ease!important}
+.process .process-step:hover{translate:0 -6px;border-color:#f0c879;box-shadow:0 18px 38px rgba(9,4,15,.4)}
+.process .process-step::after{display:none!important}
+.process .process-step span{background:#c9a66b!important;color:#211426!important;border:0!important;width:54px!important;height:54px!important;font-weight:800;box-shadow:0 0 0 7px rgba(201,166,107,.13)}
+.process .process-step h3{font-size:23px!important;color:#fff4e7;margin:25px 0 12px!important}
+.process .process-step p{max-width:none!important;color:#eadce6;font-size:14px!important;line-height:1.7!important;margin:0!important}
+/* Hopping golden guide: appears once and travels across the three step cards */
+.process .process-steps::before{content:"";position:absolute;left:7%;right:7%;top:-16px;height:2px;background:linear-gradient(90deg,transparent,#c9a66b 10%,#c9a66b 90%,transparent);opacity:.65}
+.process .process-steps::after{content:"✦";position:absolute;top:-31px;left:0;color:#ffe6a0;font-size:26px;text-shadow:0 0 14px #f2b94b;opacity:0;pointer-events:none}
+.process.process-awake .process-steps::after{animation:spiro-hop-track 2.4s cubic-bezier(.42,0,.2,1) .15s both}
+@keyframes spiro-hop-track{0%{left:7%;top:-31px;opacity:0}8%{opacity:1}20%{left:7%;top:-49px}33%{left:47%;top:-31px}43%{left:47%;top:-50px}66%{left:47%;top:-31px}78%{left:88%;top:-50px}92%{left:88%;top:-31px;opacity:1}100%{left:88%;top:-31px;opacity:0}}
+.process.process-awake .process-step{animation:spiro-step-highlight .7s ease both!important}
+.process.process-awake .process-step:nth-child(1){animation-delay:.2s!important}.process.process-awake .process-step:nth-child(2){animation-delay:1s!important}.process.process-awake .process-step:nth-child(3){animation-delay:1.8s!important}
+@keyframes spiro-step-highlight{0%{border-color:#c9a66b;box-shadow:0 0 0 0 #f1c87b55}45%{border-color:#ffe5a1;box-shadow:0 0 0 9px #f1c87b18,0 0 32px #d9a95733}100%{border-color:rgba(217,177,112,.43);box-shadow:0 12px 32px rgba(10,5,18,.24)}}
+@media(max-width:680px){.process .process-steps{gap:24px!important}.process .process-steps::before,.process .process-steps::after{display:none}.process .process-step{min-height:0;padding:25px}.process .process-step h3{margin:18px 0 8px!important}}
+@media(prefers-reduced-motion:reduce){.process.process-awake .process-step,.process.process-awake .process-steps::after{animation:none!important}.project-deck .project-card,.project-deck .project-card:hover{transform:none!important}}
